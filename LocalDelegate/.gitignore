@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.gguf
+*.lock
+settings.json
+cline-install.json
+.local-delegate/
+.venv/
+.ruff_cache/
+.env
+dist/
