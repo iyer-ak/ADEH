@@ -78,3 +78,8 @@ If Cline runs from a separate installation, updating this checkout leaves that i
 If you already pulled the rename and need the old launcher for removal, extract the [0.7.1 archive](outputs/ADEH-0.7.1.zip) alongside `ADEH/` to restore `LocalDelegate/` without overwriting existing files. Use the original Python interpreter and profile.
 
 Version 0.7.1 introduced the ADEH display name. The 0.7.0 ZIP, roadmap and its build files retain the original name as historical records.
+
+## Contributors
+
+- [akshaykuppu](https://github.com/akshaykuppu) — Project author
+- **ChatGPT-Codex** — AI assistant for project documentation
