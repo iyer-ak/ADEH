@@ -1,4 +1,4 @@
-// Local Delegate native adapter. No provider access or tool approval changes.
+// ADEH native adapter. No provider access or tool approval changes.
 function createLocalDelegate(call) {
   const tasks = new WeakMap();
   const session = c => c.sessions.getActiveSession();
@@ -28,7 +28,7 @@ function createLocalDelegate(call) {
     if (tasks.get(c)!==state || !valid(c,s)) return false;
     if (result.mode!=="act") {cancel(c);return true;}
     state.turn=result.turn_s;
-    options.ldText="Local Delegate: approved plan "+id+" is enrolled. Implement its approved steps with normal permissions. Do not call act_begin again.";
+    options.ldText="ADEH: approved plan "+id+" is enrolled. Implement its approved steps with normal permissions. Do not call act_begin again.";
     return true;
   }
   async function resume(c,s,state,phase) {
@@ -48,11 +48,11 @@ function createLocalDelegate(call) {
     state.timeout=false;
     state.lastPlan=last(c);
     const prompt=act
-      ? "Local Delegate automatic Plan review for "+state.plan+". Trigger: "+result.reason+
+      ? "ADEH automatic Plan review for "+state.plan+". Trigger: "+result.reason+
         ". Observed "+result.passed+"/"+result.total+" checks passing. Review the existing conversation and evidence. Do not change scope. "+
         (result.remaining>0 ? "For another repair, give specific corrective instructions and end with an exact line LD-RETURN "+state.plan+". Otherwise report completion or blocker without that line."
           : "Automatic handback limit reached. Report the result or blocker and stop.")
-      : "Local Delegate: continue approved plan "+state.plan+" using the preceding frontier guidance. Monitoring resumed. Do not call act_begin. Respect existing approvals.";
+      : "ADEH: continue approved plan "+state.plan+" using the preceding frontier guidance. Monitoring resumed. Do not call act_begin. Respect existing approvals.";
     const sent=await c.mode.rebuildSessionForMode(result.mode,{
       autoContinue:true,ldState:state,ldSource:s,ldText:prompt
     });

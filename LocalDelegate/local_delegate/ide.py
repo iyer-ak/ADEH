@@ -90,7 +90,7 @@ def handle(req, progress=None):
                 info = engine.interview(progress)
             except PermissionError as exc:
                 raise ValueError(
-                    "Local Delegate is busy. Wait for the current request to finish."
+                    "ADEH is busy. Wait for the current request to finish."
                 ) from exc
         else:
             info = engine.profile()
@@ -122,7 +122,7 @@ def main():
     except Exception as e:
         emit(
             {
-                "error": "Local Delegate could not process settings ("
+                "error": "ADEH could not process settings ("
                 + type(e).__name__
                 + ")."
             }

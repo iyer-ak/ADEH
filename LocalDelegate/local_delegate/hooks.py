@@ -61,7 +61,7 @@ def run():
     except Exception as exc:
         result = {
             "cancel": False,
-            "contextModification": "Local Delegate monitor unavailable ("
+            "contextModification": "ADEH monitor unavailable ("
             + type(exc).__name__
             + "). Pause supervised work for Plan review.",
         }

@@ -10,11 +10,11 @@ function localDelegateComponents(React,request) {
     background:primary?main:"transparent",color:primary?onMain:"inherit"
   }},title);
   function Icon({className}){
-    return h("svg",{className,width:16,height:16,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.8,strokeLinecap:"round","aria-label":"Local Delegate"},
+    return h("svg",{className,width:16,height:16,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.8,strokeLinecap:"round","aria-label":"ADEH"},
       h("rect",{x:3,y:3,width:18,height:13,rx:2}),h("path",{d:"M5 10h3l2-4 4 7 2-3h3M12 16v5m-5 0h10"}));
   }
   function Link({open}){
-    return h("div",{style:{padding:"0 16px 10px"}},button("Local Delegate settings",open));
+    return h("div",{style:{padding:"0 16px 10px"}},button("ADEH settings",open));
   }
   const groups=[
     ["Act supervision",[
@@ -68,7 +68,7 @@ function localDelegateComponents(React,request) {
         }
         if(ticket!==serial.current)return;
         if(reply.error)throw Error(reply.error);
-        if(!reply.data)throw Error("Restart Android Studio to load the Local Delegate bridge.");
+        if(!reply.data)throw Error("Restart Android Studio to load the ADEH bridge.");
         const result=reply.data;
         setData(result);setDraft(result.values);
         const unsaved=op==="evaluate"&&dirty;
@@ -96,7 +96,7 @@ function localDelegateComponents(React,request) {
           h("div",{style:muted},"Selected Act model"),
           h("strong",{title:data.selected||""},data.selected?.split(/[\\/]/).pop()||"No local GGUF selected"),
           data.endpoint&&h("div",{style:muted},"Act endpoint · "+data.endpoint),
-          data.changed&&h("div",{style:muted},"Save settings to use this model and endpoint in Local Delegate."),
+          data.changed&&h("div",{style:muted},"Save settings to use this model and endpoint in ADEH."),
           data.problem&&h("div",{role:"alert",style:{marginTop:6}},data.problem),
           h("div",{style:{...flex,margin:"12px 0"}},button("Run model evaluation",()=>send("evaluate"),!!busy||!!data.problem,true)),
           p&&!error&&h("div",{style:{border,borderRadius:6,padding:10,marginBottom:12}},
@@ -117,7 +117,7 @@ function localDelegateComponents(React,request) {
           h("summary",{style:{fontWeight:600,cursor:"pointer"}},title),
           ...fields.map(row),h("div",{style:muted},help),
           i===2&&h("div",{style:{marginTop:10}},h("strong",null,"Eligible tasks"),...data.kinds.map(k=>h("div",{key:k},toggle(k[0].toUpperCase()+k.slice(1),draft.categories.includes(k),v=>change("categories",v?[...draft.categories,k]:draft.categories.filter(x=>x!==k)))))))),
-        data&&h("p",{style:muted},"The model and endpoint follow API Configuration → Act Mode. Local Delegate never starts a server. Evaluation uses the values shown here. Save settings to apply edits.")));
+        data&&h("p",{style:muted},"The model and endpoint follow API Configuration → Act Mode. ADEH never starts a server. Evaluation uses the values shown here. Save settings to apply edits.")));
   }
   return {Panel,Icon,Link};
 }

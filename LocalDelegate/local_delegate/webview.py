@@ -40,7 +40,7 @@ def patch_ui(raw):
         ('},zoe=[{id:"api-config"', "}," + factory + 'zoe=[{id:"api-config"'),
         (
             'icon:Dft},{id:"features"',
-            'icon:Dft},{id:"local-delegate",name:"Local Delegate",tooltipText:"Local Delegate",headerText:"Local Delegate",icon:__ldUI.Icon},{id:"features"',
+            'icon:Dft},{id:"local-delegate",name:"ADEH",tooltipText:"ADEH",headerText:"ADEH",icon:__ldUI.Icon},{id:"features"',
         ),
         (
             '{"api-config":zNt,general:Wta',
@@ -109,7 +109,7 @@ def install(path, remove=False):
     parent = json.loads(original.read_bytes())
     if parent["path"] != str(core) or native.BUILDS.get(parent["original"]) != "2.0.9":
         raise ValueError(
-            "Only Cline 2.0.9 with the Local Delegate adapter is supported"
+            "Only Cline 2.0.9 with the ADEH adapter is supported"
         )
     before = [core.read_bytes(), ui.read_bytes()]
     meta = folder / "settings-tab.json"
@@ -171,7 +171,7 @@ def install(path, remove=False):
     print(
         "Restored settings tab files"
         if remove
-        else "Installed Local Delegate settings tab",
+        else "Installed ADEH settings tab",
         core,
     )
 

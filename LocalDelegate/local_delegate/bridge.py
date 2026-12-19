@@ -18,7 +18,7 @@ def reserve(db, task, output):
         return None
     s = sv.fetch(db, match[1])
     if s["status"] != "ready" or s.get("owner", task) != task:
-        return {"cancel": True, "errorMessage": "Stale Local Delegate proposal."}
+        return {"cancel": True, "errorMessage": "Stale ADEH proposal."}
     s["owner"] = task
     sv.store(db, s)
     return {

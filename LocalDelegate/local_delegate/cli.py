@@ -13,7 +13,7 @@ def show(data):
 
 
 def main():
-    app = argparse.ArgumentParser(description="Local Delegate — calibrate and delegate")
+    app = argparse.ArgumentParser(description="ADEH — calibrate and delegate")
     app.add_argument("--home", help="Separate private settings and history directory")
     sub = app.add_subparsers(dest="action", required=True)
     for name in [
@@ -119,7 +119,7 @@ def main():
         EOFError,
         subprocess.SubprocessError,
     ) as e:
-        app.exit(1, f"Local Delegate: {e}\n")
+        app.exit(1, f"ADEH: {e}\n")
 
 
 if __name__ == "__main__":

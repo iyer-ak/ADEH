@@ -12,7 +12,7 @@ from . import settings
 class Panel:
     def __init__(self, root):
         self.root = root
-        root.title("Local Delegate  /  Settings")
+        root.title("ADEH  /  Settings")
         root.minsize(660, 500)
         root.columnconfigure(0, weight=1)
         root.rowconfigure(1, weight=1)
@@ -25,7 +25,7 @@ class Panel:
         }
         top = ttk.Frame(root, padding=(20, 14))
         top.grid(sticky="ew")
-        ttk.Label(top, text="Local Delegate", font=("TkDefaultFont", 16, "bold")).pack(
+        ttk.Label(top, text="ADEH", font=("TkDefaultFont", 16, "bold")).pack(
             side="left"
         )
         ttk.Checkbutton(top, text="Enable delegation", variable=self.enabled).pack(

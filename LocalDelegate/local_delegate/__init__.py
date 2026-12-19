@@ -1,3 +1,3 @@
-"""Local Delegate — hardware-aware local task delegation."""
+"""ADEH — hardware-aware local task delegation."""
 
-__version__ = "0.7.0"
+__version__ = "0.7.1"

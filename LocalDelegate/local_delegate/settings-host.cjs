@@ -1,4 +1,4 @@
-// Local Delegate settings. Uses the existing JetBrains unary transport.
+// ADEH settings. Uses the existing JetBrains unary transport.
 function createSettingsHost(argv) {
   const sessions = new WeakMap();
   const {spawn} = require("node:child_process");
@@ -26,8 +26,8 @@ function createSettingsHost(argv) {
         } catch {}
       }
     });
-    child.on("error",()=>finish({error:"Unable to start Local Delegate. Check the Python installation."}));
-    child.on("close",()=>finish(result||{error:"The Local Delegate worker exited without a result."}));
+    child.on("error",()=>finish({error:"Unable to start ADEH. Check the Python installation."}));
+    child.on("close",()=>finish(result||{error:"The ADEH worker exited without a result."}));
     child.stdin.on("error",()=>{});
     child.stdin.end(JSON.stringify(packet));
   }
@@ -56,7 +56,7 @@ function createSettingsHost(argv) {
         return {id:current.id,step:0};
       }
       return await new Promise(resolve=>start(packet,{},resolve));
-    } catch {return {error:"Cline could not open the Local Delegate settings bridge."};}
+    } catch {return {error:"Cline could not open the ADEH settings bridge."};}
   };
 }
 module.exports=createSettingsHost;

@@ -130,7 +130,7 @@ def begin(plan_id):
             "ld_act_id": s["id"],
             "brief": s["brief"],
             "action": "wait_for_hook",
-            "instructions": "Proceed only with the Local Delegate monitoring active confirmation. Use normal Cline tools and approvals.",
+            "instructions": "Proceed only with the ADEH monitoring active confirmation. Use normal Cline tools and approvals.",
         }
 
 
@@ -147,11 +147,11 @@ def stop(s, reason):
     if s.get("automatic"):
         return {
             "cancel": True,
-            "errorMessage": f"Local Delegate review requested ({reason}). Plan {s['id']}.",
+            "errorMessage": f"ADEH review requested ({reason}). Plan {s['id']}.",
         }
     return {
         "cancel": True,
-        "errorMessage": f"Local Delegate paused Act ({reason}). Switch to Plan for frontier review. Call act_review with plan_id {s['id']}. Checks observed {len(s['passed'])}/{len(s['brief']['checks'])}.",
+        "errorMessage": f"ADEH paused Act ({reason}). Switch to Plan for frontier review. Call act_review with plan_id {s['id']}. Checks observed {len(s['passed'])}/{len(s['brief']['checks'])}.",
     }
 
 
@@ -283,7 +283,7 @@ def hook(payload):
                 s.update(status="active", last=now)
                 store(db, s)
                 return {
-                    "contextModification": "Local Delegate monitoring active. Follow the brief and run each approved check exactly. Stop at review."
+                    "contextModification": "ADEH monitoring active. Follow the brief and run each approved check exactly. Stop at review."
                 }
         row = db.execute(
             "SELECT state FROM plans WHERE task=? AND updated>?",

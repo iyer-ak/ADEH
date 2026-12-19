@@ -1,14 +1,16 @@
-# Local Delegate 0.7.0
+# ADEH 0.7.1
+
+**Agent Delegation and Escalation Handler** (formerly Local Delegate)
 
 A standalone Python project for frontier planning and supervised local implementation. Cline is the first integration. Use the CLI on its own or register the MCP tools and an optional Cline rule.
 
 ## Android Studio settings
 
-After installation, restart Android Studio and open **Cline → Settings → API Configuration → Local Delegate settings**. The monitor icon directly below API Configuration opens the same tab. The MCP server list describes tools and does not contain this panel.
+After installation, restart Android Studio and open **Cline → Settings → API Configuration → ADEH settings**. The monitor icon directly below API Configuration opens the same tab. The MCP server list describes tools and does not contain this panel.
 
 1. Set **API Configuration → Act Mode** to OpenAI Compatible. Enter the running llama.cpp Base URL including /v1 and the absolute path to the selected local GGUF as Model ID.
-2. Check the endpoint shown in Local Delegate. Click **Run model evaluation**. The evaluator checks the running server’s /props model_path against the selected GGUF, then sends four requests to the configured Base URL plus /chat/completions. Connection failures, authentication errors, wrong models, invalid replies and incomplete runs leave the last completed evaluation intact. The panel reports the endpoint check duration, individual grades, timestamp and median speeds.
-3. Expand **Act supervision**, **Timing and evaluation**, **Routing and learning**, or **Runtime**. Save explicitly before leaving the panel. Editing the selected Act model in Cline does not update Local Delegate until saved. Reload if another window saved settings. The independent failure and cycle limits are applied to new plans. Settings for the outer Cline MCP timeout are separate.
+2. Check the endpoint shown in ADEH. Click **Run model evaluation**. The evaluator checks the running server’s /props model_path against the selected GGUF, then sends four requests to the configured Base URL plus /chat/completions. Connection failures, authentication errors, wrong models, invalid replies and incomplete runs leave the last completed evaluation intact. The panel reports the endpoint check duration, individual grades, timestamp and median speeds.
+3. Expand **Act supervision**, **Timing and evaluation**, **Routing and learning**, or **Runtime**. Save explicitly before leaving the panel. Editing the selected Act model in Cline does not update ADEH until saved. Reload if another window saved settings. The independent failure and cycle limits are applied to new plans. Settings for the outer Cline MCP timeout are separate.
 
 The settings adapter is an unofficial, optional addition for the exact Android Studio Cline 2.0.9 build supported here. After installing the native adapter below, run the following from this project folder with the IDE closed. Replace the placeholder with your actual core path.
 
@@ -16,7 +18,7 @@ The settings adapter is an unofficial, optional addition for the exact Android S
 python -B -m local_delegate.webview "PATH/TO/plugins/cline/core/2.0.9/cline-core.js"
 ```
 
-It verifies both bundles and backs them up under the private Local Delegate profile. The new tab uses the existing unary Cline webview transport with a reserved envelope and a fixed Python entry point. It opens no settings port. For evaluation the host passes the configured OpenAI Compatible API key via stdin. The evaluator uses it only at that endpoint, blocks redirects and never saves it. Use a dedicated local key. IDE or plugin updates can replace these changes. **Remove the tab before removing or updating the native adapter** with the following command.
+It verifies both bundles and backs them up under the private ADEH profile. The new tab uses the existing unary Cline webview transport with a reserved envelope and a fixed Python entry point. It opens no settings port. For evaluation the host passes the configured OpenAI Compatible API key via stdin. The evaluator uses it only at that endpoint, blocks redirects and never saves it. Use a dedicated local key. IDE or plugin updates can replace these changes. **Remove the tab before removing or updating the native adapter** with the following command.
 
 ```text
 python -B -m local_delegate.webview "PATH/TO/plugins/cline/core/2.0.9/cline-core.js" --remove
@@ -50,7 +52,7 @@ After install-cline and install-hooks, close the IDE for installation and run th
 python -B -m local_delegate.native "PATH/TO/plugins/cline/core/VERSION/cline-core.js"
 ```
 
-Restart the IDE. Set separate models in Cline. Choose a frontier provider in Plan and a local OpenAI-compatible provider in Act with the selected model, matching context limit and local URL (for example http://127.0.0.1:8080/v1). Use a dummy local credential if required. Never reuse a cloud key. Local Delegate does not scan or change these settings.
+Restart the IDE. Set separate models in Cline. Choose a frontier provider in Plan and a local OpenAI-compatible provider in Act with the selected model, matching context limit and local URL (for example http://127.0.0.1:8080/v1). Use a dummy local credential if required. Never reuse a cloud key. ADEH does not scan or change these settings.
 
 1. Begin a new Plan task. Give the aim, design and requirements. The frontier calls act_plan once. Check that its response summarizes the plan and ends with LD-PLAN and the returned ID on their own line. The proposal must have been observed by this task's Cline hook.
 2. Use Cline's native button to approve the completed plan and enter Act. Text in a chat alone cannot authorize automatic switching. This authorizes repeated in-scope reviews for this task, including sending conversation and tool evidence to your configured Plan provider. Normal Cline permissions remain in effect. Inference can incur costs.
@@ -73,7 +75,7 @@ The controller measures gaps between a tool result and the next tool proposal, c
 
 Review is requested on 25 tool calls, three failed tools since progress, three identical cycles of length one to three, time limits, attempted completion, or passing all specified checks. The monitor recognizes an exact planned command with a successful tool event and a trailing zero exit marker in Cline's command format. Edits with recognized tool names invalidate previous passes. Different tool wrappers and shell scripts can obscure results. Treat the report as evidence for independent review. Hooks request cancellation through Cline and may be disabled or ignored by a particular client.
 
-Local Delegate never starts or stops an inference server. After upgrading, restart Cline and save your Act selection in Local Delegate to synchronize the standalone and MCP settings. Earlier temporary-worker scores remain in history under a separate profile.
+ADEH never starts or stops an inference server. After upgrading, restart Cline and save your Act selection in ADEH to synchronize the standalone and MCP settings. Earlier temporary-worker scores remain in history under a separate profile.
 
 | Tool | Purpose |
 | --- | --- |
