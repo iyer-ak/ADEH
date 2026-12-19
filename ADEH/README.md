@@ -1,4 +1,4 @@
-# ADEH 0.7.1
+# ADEH 0.8.0
 
 **Agent Delegation and Escalation Handler** (formerly Local Delegate)
 
