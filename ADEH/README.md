@@ -110,7 +110,7 @@ Each profile locks one evaluation or candidate request at a time. Measurements a
 
 Each task has a separate endpoint check timeout and generation timeout. The latter estimates prefill and decode time from median rates for up to 20 samples. By default it uses 12 seconds plus budget_scale times the estimate, with a 30-second floor subject to deadline_s. A configurable candidate input limit and conservative byte estimate protect the context. Timeout, unavailable runtime and truncation hand work back without lowering the correctness score. Invalid requested Python or JSON syntax counts as a failure.
 
-By default, for each category the last 20 graded outcomes produce a smoothed success score of (passes + 1) / (trials + 2). Below min_success after min_trials, the lead takes over for cooldown_hours after the last grade. Fewer than two passes in a complete four-probe interview directs tasks to the lead until a better interview. Rerun after changes to hardware or drivers. Rate and grade history is separated by host, runtime, model metadata and inference flags.
+By default, for each category the last 20 graded outcomes produce a smoothed success score of (passes + 1) / (trials + 2). Below min_success after min_trials, the lead takes over for cooldown_hours from the creation time of the latest graded trial. Fewer than two passes in a complete four-probe interview directs tasks to the lead until a better interview. Rerun after changes to hardware or drivers. Rate and grade history is separated by machine, endpoint and model path. Changing inference flags alone does not reset it.
 
 ## Privacy and development
 
