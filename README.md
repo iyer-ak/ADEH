@@ -7,7 +7,8 @@
 - **VS Code support** — Cline 4.1.30 integration alongside Android Studio.
 - **Automatic delegation** — approved Plan milestones start local Act work.
 - **Automatic escalation** — stalled or completed attempts return to Plan for review, with bounded repair retries.
-- **Compact handoff** — optionally send only the aim, design intent and instructions to Act.
+- **Compact Plan → Act handoff** — optionally pass only the frontier model’s aim, design intent and instructions to the local model, reducing repeated context.
+- **One-click VS Code installer** — install the bundled Cline integration from a VSIX.
 - **Cline settings** — configure supervision, model evaluation, routing and timing under **Settings → Features → ADEH settings**.
 
 [One-click VS Code installer](ide_installer/dist/adeh-cline-installer-0.1.0.vsix) · [Installation guide](INSTALLATION.md) · [Android Studio and CLI setup](ADEH/README.md)
