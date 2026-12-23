@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -23,7 +24,7 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     here = Path(__file__).resolve().parent
-    root = Path.home() / '.vscode/extensions/saoudrizwan.claude-dev-4.1.30'
+    root = Path(os.environ.get('ADEH_CLINE_EXTENSION') or Path.home() / '.vscode/extensions/saoudrizwan.claude-dev-4.1.30')
     backup = root / '.compact-handoff-backup'
     mp = backup / 'manifest.json'
     manifest = json.loads(mp.read_text(encoding='utf8'))
@@ -35,7 +36,7 @@ def main():
     if b'createVsCodeSupervision' in raw:
         raise SystemExit('ADEH is already installed.')
     adeh = here.parent / 'ADEH'
-    profile = Path.home() / '.local-delegate'
+    profile = Path(os.environ.get('LOCAL_DELEGATE_HOME') or Path.home() / '.local-delegate')
     argv = [sys.executable, '-I', '-B', str(adeh / 'delegate.py'), '--home', str(profile), 'ide-settings']
     bridge = [sys.executable, '-I', '-B', str(here / 'vscode_bridge.py')]
     native = (here / 'supervision.cjs').read_text(encoding='utf8').split('if(typeof module')[0]
@@ -93,7 +94,7 @@ function __AdehSettingsPanel(){
 }
 '''
     newraw, newweb = source.encode('utf8'), websource.encode('utf8')
-    node = shutil.which('node')
+    node = os.environ.get('ADEH_NODE') or shutil.which('node')
     if not node:
         raise SystemExit('Node.js required.')
     subprocess.run([node, '--check', '-'], input=newraw, check=True)

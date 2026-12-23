@@ -17,7 +17,7 @@ def replace_once(text, old, new):
     return text.replace(old, new, 1)
 
 
-root = Path.home() / '.vscode/extensions/saoudrizwan.claude-dev-4.1.30'
+root = Path(os.environ.get('ADEH_CLINE_EXTENSION') or Path.home() / '.vscode/extensions/saoudrizwan.claude-dev-4.1.30')
 backup = root / '.compact-handoff-backup'
 manifest_path = backup / 'manifest.json'
 manifest = json.loads(manifest_path.read_text(encoding='utf8'))
@@ -61,7 +61,7 @@ websource += '''\nfunction __CompactHandoffSetting(){
 }\n'''
 newraw, newweb = source.encode('utf8'), websource.encode('utf8')
 original_pkg = (backup / 'package.json').read_bytes()
-node = shutil.which('node')
+node = os.environ.get('ADEH_NODE') or shutil.which('node')
 if not node:
     raise SystemExit('Node.js required for validation')
 subprocess.run([node, '--check', '-'], input=newraw, check=True)
@@ -72,8 +72,8 @@ if '--dry-run' in __import__('sys').argv:
     raise SystemExit(0)
 
 # Remove the previous VS Code user-setting override, preserving other settings.
-settings = Path(os.environ['APPDATA']) / 'Code/User/settings.json'
-settings_raw = settings.read_bytes() if settings.exists() else None
+settings = Path(os.environ.get('APPDATA', str(Path.home()))) / 'Code/User/settings.json'
+settings_raw = settings.read_bytes() if os.environ.get('ADEH_REMOVE_LEGACY_SETTING') and settings.exists() else None
 settings_new = settings_raw
 if settings_raw:
     import re

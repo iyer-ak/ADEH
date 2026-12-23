@@ -1,5 +1,17 @@
 # Install ADEH
 
+## One-click VS Code installer
+
+1. Download [ADEH Cline Installer 0.1.0](ide_installer/dist/adeh-cline-installer-0.1.0.vsix) using **Download raw file** on GitHub.
+2. Install Cline **4.1.30** and ensure Python 3.11 or newer is on `PATH`.
+3. In VS Code, open **Extensions → … → Install from VSIX** and select the downloaded file.
+4. Click **Install ADEH** in the notification, then **Reload Window** when prompted.
+5. Open **Cline → Settings → Features → ADEH settings** to configure Plan, Act and the local endpoint.
+
+The companion installs the bundled integration and shared ADEH tools and hooks. It preserves unrelated hooks. The patch is unofficial and requires the exact supported Cline build. If the notification was dismissed, run **ADEH: Install Cline Integration** from the Command Palette.
+
+## Manual installation
+
 ## Requirements
 
 - Python 3.11 or newer and Node.js on `PATH`.

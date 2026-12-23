@@ -1,6 +1,7 @@
 """Update the installed VS Code adapter with direct proposal observation."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -11,7 +12,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-root = Path.home() / '.vscode/extensions/saoudrizwan.claude-dev-4.1.30'
+root = Path(os.environ.get('ADEH_CLINE_EXTENSION') or Path.home() / '.vscode/extensions/saoudrizwan.claude-dev-4.1.30')
 mp = root / '.compact-handoff-backup/manifest.json'
 manifest = json.loads(mp.read_text(encoding='utf8'))
 bundle = root / 'dist/extension.js'
@@ -34,7 +35,7 @@ if source.count(old) != 1:
     raise SystemExit('Unexpected enrollment callback. No changes made.')
 source = source.replace(old, new, 1)
 data = source.encode('utf8')
-node = shutil.which('node')
+node = os.environ.get('ADEH_NODE') or shutil.which('node')
 if not node:
     raise SystemExit('Node.js required.')
 subprocess.run([node, '--check', '-'], input=data, check=True)

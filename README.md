@@ -10,7 +10,7 @@
 - **Compact handoff** — optionally send only the aim, design intent and instructions to Act.
 - **Cline settings** — configure supervision, model evaluation, routing and timing under **Settings → Features → ADEH settings**.
 
-[Installation guide](INSTALLATION.md) · [VS Code setup and rollback](vscode_handoff/README.md) · [Android Studio and CLI setup](ADEH/README.md)
+[One-click VS Code installer](ide_installer/dist/adeh-cline-installer-0.1.0.vsix) · [Installation guide](INSTALLATION.md) · [Android Studio and CLI setup](ADEH/README.md)
 
 The VS Code adapter is unofficial and has passed offline tests. Live end-to-end switching remains unverified.
 
