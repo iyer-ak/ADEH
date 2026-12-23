@@ -1,6 +1,7 @@
 """Move the installed handoff checkbox from API Configuration to Features."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -11,7 +12,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-root = Path.home() / '.vscode/extensions/saoudrizwan.claude-dev-4.1.30'
+root = Path(os.environ.get('ADEH_CLINE_EXTENSION') or Path.home() / '.vscode/extensions/saoudrizwan.claude-dev-4.1.30')
 manifest_path = root / '.compact-handoff-backup/manifest.json'
 manifest = json.loads(manifest_path.read_text(encoding='utf8'))
 ui = root / 'webview-ui/build/assets/index.js'
@@ -26,7 +27,7 @@ if source.count(old) != 1 or source.count(target) != 1:
 source = source.replace(old, 'children:[', 1)
 source = source.replace(target, target + 'x.jsx(__CompactHandoffSetting,{}),', 1)
 data = source.encode('utf8')
-node = shutil.which('node')
+node = os.environ.get('ADEH_NODE') or shutil.which('node')
 if not node:
     raise SystemExit('Node.js required for syntax validation.')
 subprocess.run([node, '--input-type=module', '--check', '-'], input=data, check=True)

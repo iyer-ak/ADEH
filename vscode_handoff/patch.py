@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -74,7 +75,7 @@ def main():
     root = args.extension.resolve()
     bundle, package = root / "dist/extension.js", root / "package.json"
     backup = root / ".compact-handoff-backup"
-    if root.name != "saoudrizwan.claude-dev-4.1.30":
+    if root.name != "saoudrizwan.claude-dev-4.1.30" and not os.environ.get("ADEH_CLINE_EXTENSION"):
         raise ValueError("Expected the Cline 4.1.30 extension directory")
     if args.remove:
         meta = json.loads((backup / "manifest.json").read_text(encoding="utf8"))
@@ -103,7 +104,7 @@ def main():
         "description": "Start Act with only the approved Plan handoff and user continuation instructions.",
     }
     new_pkg = (json.dumps(document, indent=2, ensure_ascii=False) + "\n").encode("utf8")
-    node = shutil.which("node")
+    node = os.environ.get("ADEH_NODE") or shutil.which("node")
     if not node:
         raise ValueError("Node.js is required for syntax validation")
     subprocess.run([node, "--check", "-"], input=patched, check=True)
